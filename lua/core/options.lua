@@ -36,5 +36,9 @@ o.foldenable = true
 o.foldtext = ""
 
 vim.diagnostic.config({
+	virtual_text = { prefix = "●", spacing = 2 },
+	severity_sort = true,
+	update_in_insert = false,
 	float = { source = "always", border = "rounded" },
+	jump = { float = true }, -- ]d / [d open the diagnostic float
 })
