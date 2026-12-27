@@ -4,6 +4,20 @@ return {
 	event = "VeryLazy",
 	dependencies = { "MunifTanjim/nui.nvim" },
 	opts = {
+		cmdline = {
+			format = {
+				cmdline = { icon = ">", title = " Command " },
+				lua = { title = " Lua " },
+				help = { title = " Help " },
+				filter = { title = " Shell " },
+			},
+		},
+		views = {
+			cmdline_popup = {
+				border = { style = "rounded", padding = { 0, 2 } },
+				size = { width = 70, height = "auto" },
+			},
+		},
 		lsp = {
 			override = {
 				["vim.lsp.util.convert_input_to_markdown_lines"] = true,

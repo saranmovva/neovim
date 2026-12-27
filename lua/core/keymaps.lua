@@ -12,6 +12,20 @@ map("t", "<C-j>", [[<C-\><C-n><C-w>j]], { desc = "Go to lower window" })
 map("t", "<C-k>", [[<C-\><C-n><C-w>k]], { desc = "Go to upper window" })
 map("t", "<C-l>", [[<C-\><C-n><C-w>l]], { desc = "Go to right window" })
 
+-- Resize width: <C-w> then h (narrower) / l (wider). Keep tapping h/l; any other key exits.
+local function resize(key)
+	while key == "h" or key == "l" do
+		vim.cmd("vertical resize " .. (key == "h" and "-5" or "+5"))
+		vim.cmd("redraw")
+		key = vim.fn.getcharstr()
+	end
+	if key ~= "\27" then vim.api.nvim_feedkeys(key, "m", false) end
+end
+for _, key in ipairs({ "h", "l" }) do
+	map("n", "<C-w>" .. key, function() resize(key) end, { desc = "Resize window width" })
+	map("n", "<C-w><C-" .. key .. ">", function() resize(key) end, { desc = "Resize window width" })
+end
+
 -- Diagnostics
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 

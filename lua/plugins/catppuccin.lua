@@ -22,6 +22,19 @@ return {
 				surface2 = "#2a2a2a",
 			},
 		},
+		-- Noice command line: black popup, border/icon/title colored by mode
+		custom_highlights = function(c)
+			local hl = {
+				NoiceCmdlinePopup = { bg = c.base },
+			}
+			local kinds = { Cmdline = c.lavender, Lua = c.blue, Help = c.green, Filter = c.peach, Input = c.mauve }
+			for kind, color in pairs(kinds) do
+				hl["NoiceCmdlinePopupBorder" .. kind] = { fg = color }
+				hl["NoiceCmdlinePopupTitle" .. kind] = { fg = c.base, bg = color, bold = true }
+				hl["NoiceCmdlineIcon" .. kind] = { fg = color }
+			end
+			return hl
+		end,
 		integrations = {
 			aerial = true,
 			barbar = true,

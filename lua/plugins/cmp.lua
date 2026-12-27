@@ -69,6 +69,12 @@ return {
 			documentation = { auto_show = true, window = { border = "rounded" } },
 			menu = {
 				border = "none",
+				-- in the `:` popup, start below Noice's bottom border instead of on top of it
+				cmdline_position = function()
+					local pos = vim.g.ui_cmdline_pos
+					if not pos then return { vim.o.lines - math.max(vim.o.cmdheight, 1), 0 } end
+					return { pos[1] - (vim.fn.getcmdtype() == ":" and 0 or 1), pos[2] }
+				end,
 				draw = {
 					columns = { { "label", "label_description", gap = 1 }, { "kind_icon", "kind", gap = 1 } },
 					components = {

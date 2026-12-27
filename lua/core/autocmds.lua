@@ -54,3 +54,17 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	group = group,
 	callback = function(ev) vim.bo[ev.buf].buflisted = false end,
 })
+
+-- Wrap long lines in Neogit's diffs (Neogit turns wrapping off after opening)
+vim.api.nvim_create_autocmd("FileType", {
+	group = group,
+	pattern = { "NeogitStatus", "NeogitCommitView", "NeogitDiffView" },
+	callback = function(ev)
+		vim.schedule(function()
+			for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+				vim.wo[win][0].wrap = true
+				vim.wo[win][0].linebreak = true
+			end
+		end)
+	end,
+})
