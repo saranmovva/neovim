@@ -22,9 +22,13 @@ return {
 				surface2 = "#2a2a2a",
 			},
 		},
-		-- Noice command line: black popup, border/icon/title colored by mode
+		-- Gray line numbers and window dividers (the defaults vanish on black),
+		-- plus the Noice command line: black popup, border/icon/title colored by mode
 		custom_highlights = function(c)
 			local hl = {
+				LineNr = { fg = c.overlay0 },
+				WinSeparator = { fg = c.overlay0 },
+				NeoTreeWinSeparator = { fg = c.overlay0, bg = c.base },
 				NoiceCmdlinePopup = { bg = c.base },
 			}
 			local kinds = { Cmdline = c.lavender, Lua = c.blue, Help = c.green, Filter = c.peach, Input = c.mauve }

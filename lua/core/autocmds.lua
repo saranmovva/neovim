@@ -68,3 +68,21 @@ vim.api.nvim_create_autocmd("FileType", {
 		end)
 	end,
 })
+
+-- `nvim <folder>`: switch into the folder and show the dashboard instead of netrw
+vim.api.nvim_create_autocmd("VimEnter", {
+	group = group,
+	callback = function()
+		local dir = vim.fn.argv(0)
+		if vim.fn.argc() ~= 1 or vim.fn.isdirectory(dir) == 0 then return end
+		vim.schedule(function()
+			vim.cmd.cd(vim.fn.fnameescape(dir))
+			vim.cmd("%argdelete")
+			local listing = vim.api.nvim_get_current_buf()
+			local buf = vim.api.nvim_create_buf(false, true)
+			vim.api.nvim_win_set_buf(0, buf)
+			vim.api.nvim_buf_delete(listing, { force = true })
+			Snacks.dashboard.open({ buf = buf, win = vim.api.nvim_get_current_win() })
+		end)
+	end,
+})
