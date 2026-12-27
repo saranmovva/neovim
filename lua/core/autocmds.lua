@@ -48,3 +48,9 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 		end
 	end,
 })
+
+-- Terminals (Claude Code) live in their own window; keep them out of the tab/buffer list
+vim.api.nvim_create_autocmd("TermOpen", {
+	group = group,
+	callback = function(ev) vim.bo[ev.buf].buflisted = false end,
+})

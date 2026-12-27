@@ -1,5 +1,8 @@
 local o = vim.o
 
+-- Mason tools (tree-sitter CLI, formatters) must be on PATH before plugins build/load
+vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
 -- Indentation
 o.tabstop = 4
 o.shiftwidth = 4
@@ -11,6 +14,7 @@ o.relativenumber = true
 o.numberwidth = 4
 o.signcolumn = "yes:2"
 o.cursorline = true
+o.winborder = "rounded" -- every float (hover, signature, lsp docs) gets a rounded border
 o.termguicolors = true
 o.scrolloff = 8
 o.wrap = false

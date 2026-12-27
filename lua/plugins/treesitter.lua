@@ -5,7 +5,8 @@ return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "main",
 	lazy = false,
-	build = ":TSUpdate",
+	-- rebuild parsers when the plugin (and its queries) update, or they drift out of sync
+	build = function() require("nvim-treesitter").update():wait(300000) end,
 	config = function()
 		local ts = require("nvim-treesitter")
 		ts.setup()

@@ -5,4 +5,4 @@ require("core.lazy")
 require("core.keymaps")
 require("core.autocmds")
 
-vim.cmd.colorscheme("tokyonight-night")
+vim.cmd.colorscheme("catppuccin-mocha")
